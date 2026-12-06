@@ -589,6 +589,47 @@ code { background: var(--bg-alt); padding: 1px 6px; border-radius: 4px; font-siz
   .az { top: 160px; }
   .verse-grid { grid-template-columns: 1fr; }
 }
+/* ===== Tab „Versammlung“ (Tagestext und Zusammenkunft) ===== */
+.versammlung { display: grid; gap: 22px; }
+.wol-card { padding: 26px 30px; }
+.wol-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+.wol-toolbar .block-h { margin: 0; margin-right: auto; }
+.read-toggle { padding: 0; }
+.wol-state { color: var(--muted); padding: 18px 0; line-height: 1.8; }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; margin-right: 10px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.theo-date { font-weight: 700; color: var(--brand); margin: 0 0 8px; }
+.theo-theme { margin: 0 0 14px; padding: 14px 18px; border-left: 5px solid var(--accent); background: var(--bg-alt); font: italic calc(var(--fs) * 1.05)/1.6 var(--font-read-user, var(--font-read)); border-radius: 0 var(--r) var(--r) 0; }
+.theo-body { font: var(--fs)/var(--lh, 1.8) var(--font-read-user, var(--font-read)); max-width: var(--measure, 72ch); }
+.theo-source { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.theo.read .theo-body, .theo.read .theo-theme { opacity: .6; }
+.theo.read .theo-date::after { content: " ✓ gelesen"; color: var(--own, #2e7d5b); font-weight: 700; }
+.seg { display: inline-flex; border: 2px solid var(--brand); border-radius: var(--btn-r, 999px); overflow: hidden; }
+.seg button { border: 0; background: transparent; color: var(--brand); font: 700 14px var(--font); padding: 8px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+.meet-subtitle { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+.meet-title { font-size: 26px; margin: 0 0 14px; }
+.meet-body { font: var(--fs)/var(--lh, 1.8) var(--font-read-user, var(--font-read)); max-width: var(--measure, 72ch); }
+.meet-body p { margin: 0 0 .9em; }
+.meet-h { font: 800 1.05em var(--font-head, var(--font)); color: var(--brand); margin: 1.6em 0 .6em; }
+.meet-h.sub { font-size: .95em; color: var(--text); }
+.meet-bullet { padding-left: 1.2em; position: relative; } .meet-bullet::before { content: "•"; position: absolute; left: .2em; color: var(--brand); }
+.meet-question { font: 700 .92em/1.5 var(--font); background: var(--brand-soft); border-left: 4px solid var(--brand); padding: 10px 14px; margin: 1.2em 0 .6em; border-radius: 0 var(--r) var(--r) 0; }
+.meet-question span { color: var(--brand); }
+.meet-num { display: inline-block; min-width: 1.8em; font: 700 .75em var(--font); color: var(--brand); vertical-align: .2em; }
+.meet-figure { margin: 1em 0; } .meet-figure img { max-width: 100%; height: auto; border-radius: var(--r); display: block; }
+.meet-figure figcaption { font: italic 14px/1.5 var(--font); color: var(--muted); margin-top: 6px; }
+.meet-hr { border: 0; border-top: 1px dashed var(--line); margin: 1.6em 0; }
+.scripture-ref { font-weight: 700; color: var(--link); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.modal { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; }
+.modal-card { width: min(640px, 100%); max-height: 85vh; overflow: auto; background: var(--card); color: var(--text); border-radius: var(--r); padding: 22px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.modal-head h2 { margin: 0; font-size: 22px; }
+.modal-head button { border: 0; background: var(--bg-alt); color: var(--text); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; flex: none; }
+.verse-line { font: var(--fs)/1.7 var(--font-read-user, var(--font-read)); margin: 0 0 .6em; }
+.verse-line .vn { margin-right: .4em; }
+.modal-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 0; }
+
 /* ===== Lese-Optionen (unabhängig vom Theme kombinierbar) ===== */
 .settings h4 { font-size: 13px; color: var(--muted); margin: 14px 0 6px; font-weight: 700; }
 .tgroup { border-bottom: 1px solid var(--line); }

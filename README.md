@@ -17,11 +17,42 @@ kommen von Google Fonts; offline wird eine Systemschrift verwendet).
 | `bibel.html` | 66 Bücher, gegliedert nach Hebräischen und Christlichen Griechischen Schriften |
 | `bibel/<buch>/index.html` | Buchseite: Schreiber, Ort, Zeit, Kapitelraster, Übersicht des Buches |
 | `bibel/<buch>/<kapitel>.html` | Kapitel mit Überschriften, seitlicher Übersicht, Kapitelwahl, vor/zurück; Verse direkt verlinkbar (`#v16`) |
+| `versammlung.html` | **Tab „Versammlung“** (aus dem persönlichen Dashboard übernommen): Tagestext des Tages und Stoff der Zusammenkunft dieser Woche, live von wol.jw.org (siehe unten) |
 | `themen.html` | 8 Themen (Gottes Name, Königreich, Paradies, Tod und Auferstehung, Lösegeld, Jesus Christus, Beten, Familie) – nur Bibelstellen |
 | `suche.html` | Volltextsuche über 31 078 Verse, Filter, „Ganze Wörter“, `"genauer Satz"`, `-Wort` |
 | `lexikon.html`, `konkordanz.html` | Worterklärungen und Konkordanz, A–Z, Filter, Bibelstellen verlinkt |
 | `vorwort.html`, `anhang-a.html`, `anhang-b.html` | Texte aus der Vorlage |
 | `hinweise.html` | Herkunft der Überschriften, Speicherung, Hinweis „nicht offiziell“ |
+
+## Tab „Versammlung“
+
+Übernommen aus `Proton Drive\…\Hobby\Dashboard.html` (Tab „Versammlung“), Code in `assets/versammlung.js`.
+
+- **Tagestext:** von `wol.jw.org/de/wol/h/r10/lp-x`, der Abschnitt des heutigen Tages, mit Häkchen
+  „Gelesen“ (gilt nur für heute).
+- **Zusammenkunft:** aus der Wochenübersicht `wol.jw.org/de/wol/meetings/r10/lp-x/<Jahr>/<KW>`.
+  Automatisch Mo–Do „Leben und Dienst“, Fr–So „Wachtturm-Studium“; mit zwei Knöpfen umschaltbar.
+  Absätze, Fragen (auch Doppelfragen wie „2-3.“) und Bilder werden dargestellt.
+- **Bibelstellen** im Text öffnen ein Fenster mit dem Verstext aus der **lokalen** Bibel dieser Seite,
+  mit Link „Im Kapitel lesen“. Folgeverweise ohne Buchnamen (z. B. „Jes. 40:26; 55:9“) und ganze
+  Kapitel (Bibellesung „Hesekiel 1-2“) werden erkannt.
+- **Abruf:** wie im Dashboard über den Lesedienst `r.jina.ai`, der die öffentliche Seite in Text
+  umwandelt. Übertragen wird nur die öffentliche wol.jw.org-Adresse. Ohne Internet erscheint ein Link
+  zu wol.jw.org.
+- **Zwischenspeicher:** Tagestext pro Tag, Zusammenkunft pro Woche (`localStorage`, `bse.wol.*`);
+  „Aktualisieren“ lädt neu. Bleibt die Seite über Mitternacht offen, lädt sie den neuen Tag.
+
+Gegenüber dem Dashboard verbessert:
+- Die Kalenderwoche an der Jahreswende wird richtig bestimmt.
+- Bibelstellen werden aus der lokalen Bibel angezeigt, ohne zusätzliche Abfrage.
+- Folgeverweise ohne Buchnamen und ganze Kapitel werden aufgelöst.
+- Fehlende Leerzeichen aus der Vorlage werden ergänzt (z. B. „Lied 65 und Gebet“).
+- Die Eingabefeld-Reste „Deine Antwort“ werden entfernt.
+
+Getestet am 6.12.2026 (Sonntag):
+- Tagestext und Wachtturm-Studium KW 49 geladen; alle 50 Bibelstellen der lokalen Bibel zugeordnet.
+- „Leben und Dienst“ KW 49 geladen; die Bibellesung „Hesekiel 1-2“ führt zu beiden Kapiteln.
+- „Gelesen“ und Zwischenspeicher funktionieren; die Darstellung in einem hellen und einem dunklen Theme ist geprüft.
 
 ## Überschriften
 

@@ -224,7 +224,7 @@ def vtext(b, c, v):
 
 
 # ---------------------------------------------------------------- Seitenrahmen
-NAV = [('index.html', 'Start'), ('bibel.html', 'Bibel'), ('themen.html', 'Themen'), ('suche.html', 'Suche'), ('lexikon.html', 'Lexikon'), ('hinweise.html', 'Hinweise')]
+NAV = [('index.html', 'Start'), ('bibel.html', 'Bibel'), ('versammlung.html', 'Versammlung'), ('themen.html', 'Themen'), ('suche.html', 'Suche'), ('lexikon.html', 'Lexikon'), ('hinweise.html', 'Hinweise')]
 
 
 def page(path, title, body, active='', desc=''):
@@ -593,6 +593,40 @@ def suche():
     page('suche.html', 'Suche', body, 'suche.html')
 
 
+def versammlung():
+    body = f'''{crumbs('', (None, "Versammlung"))}
+<section class="wrap page-head"><h1>Versammlung</h1>
+<p class="lead">Der Tagestext und der Stoff für die Zusammenkunft dieser Woche – live von wol.jw.org geladen.</p></section>
+<section class="wrap versammlung">
+  <div class="card wol-card">
+    <div class="wol-toolbar">
+      <h2 class="block-h small">Tagestext</h2>
+      <label class="sw read-toggle"><input type="checkbox" id="tagestextRead"> Gelesen</label>
+      <button class="btn ghost" id="theoRefresh" type="button">Aktualisieren</button>
+    </div>
+    <div id="theoContent" class="theo" aria-live="polite"></div>
+  </div>
+  <div class="card wol-card">
+    <div class="wol-toolbar">
+      <h2 class="block-h small" id="meetingLabel">Zusammenkunft</h2>
+      <div class="seg" role="group" aria-label="Zusammenkunft wählen">
+        <button type="button" data-meeting="lud">Leben und Dienst</button><button type="button" data-meeting="wt">Wachtturm-Studium</button>
+      </div>
+    </div>
+    <p class="muted small">Automatisch: Montag bis Donnerstag „Leben und Dienst“, Freitag bis Sonntag „Wachtturm-Studium“.</p>
+    <div id="meetingContent" class="meet" aria-live="polite"></div>
+  </div>
+  <p class="muted small">Bibelstellen im Text anklicken: Der Vers wird aus der Bibel dieser Seite angezeigt. Geladene Inhalte werden für den Tag bzw. die Woche im Browser zwischengespeichert. Abruf über den Lesedienst r.jina.ai – dabei wird nur die öffentliche Adresse von wol.jw.org übertragen.</p>
+</section>
+<div class="modal" id="scriptureModal" role="dialog" aria-modal="true" aria-labelledby="scriptureModalTitle" hidden>
+  <div class="modal-card"><div class="modal-head"><h2 id="scriptureModalTitle">Bibelstelle</h2><button data-close-modal aria-label="Schließen">✕</button></div>
+  <div id="scriptureModalBody" class="modal-body"></div></div>
+</div>
+<script src="assets/suchindex.js"></script>
+<script src="assets/versammlung.js" defer></script>'''
+    page('versammlung.html', 'Versammlung', body, 'versammlung.html', 'Tagestext und Zusammenkunft der Woche')
+
+
 def hinweise():
     body = f'''{crumbs('', (None, "Hinweise"))}
 <article class="wrap prose">
@@ -606,7 +640,9 @@ def hinweise():
 <h2>Themen</h2>
 <p>Die Themenseite stellt nur Bibelstellen zusammen. Die kurzen Einleitungssätze fassen zusammen, was diese Verse sagen.</p>
 <h2>Speicherung</h2>
-<p>Die Seite speichert nur deine Darstellungs-Einstellungen (Theme, Schriftgröße, Anzeige) im Browser. Es werden keine Daten ins Internet übertragen; lediglich die Schriftarten werden von Google Fonts geladen (ohne Internet wird eine Systemschrift verwendet).</p>
+<p>Die Seite speichert im Browser nur deine Darstellungs-Einstellungen, das „Gelesen“-Häkchen beim Tagestext und zwischengespeicherte Inhalte von wol.jw.org. Persönliche Daten werden nicht übertragen. Die Schriftarten kommen von Google Fonts (ohne Internet wird eine Systemschrift verwendet).</p>
+<h2>Tab „Versammlung“</h2>
+<p>Tagestext und Zusammenkunft werden live von <strong>wol.jw.org</strong> geladen – über den Lesedienst <strong>r.jina.ai</strong>, der die öffentliche Seite in Text umwandelt. Dabei wird nur die öffentliche Adresse der jeweiligen wol.jw.org-Seite übertragen. Die Inhalte werden nicht in die Website kopiert, sondern bei jedem neuen Tag bzw. jeder neuen Woche frisch abgerufen. Bibelstellen darin werden aus der lokalen Neue-Welt-Übersetzung dieser Seite angezeigt.</p>
 </article>'''
     page('hinweise.html', 'Hinweise', body, 'hinweise.html')
 
@@ -642,7 +678,7 @@ def main():
         for c in range(1, len(bk['ch']) + 1):
             chapter_page(bk, c)
             pages += 1
-    for f in (home, bible_index, themen, lexikon, konkordanz, extras, suche, hinweise):
+    for f in (home, bible_index, versammlung, themen, lexikon, konkordanz, extras, suche, hinweise):
         f()
     pages += 10
     size = sum(p.stat().st_size for p in WEB.rglob('*.html'))
